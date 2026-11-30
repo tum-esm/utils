@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import tempfile
 
-PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_SRC = os.path.join(PROJECT_DIR, "README.md")
 INDEX_DST = os.path.join(PROJECT_DIR, "docs", "pages", "index.md")
 EXAMPLE_USAGE_SRC = os.path.join(PROJECT_DIR, "docs", "pages", "example-usage.md")
@@ -122,7 +122,9 @@ def parse_api_reference_content(raw_api_reference_content: str) -> str:
 
 
 def generate_api_reference_content(module_import_paths: list[str]) -> str:
-    parsed_modules = [f"--module={module_import_path}" for module_import_path in module_import_paths]
+    parsed_modules = [
+        f"--module={module_import_path}" for module_import_path in module_import_paths
+    ]
     with tempfile.NamedTemporaryFile() as f:
         with open(f.name, "w") as stdout:
             subprocess.run(
@@ -175,8 +177,7 @@ def write_agentic_docs() -> None:
         "`modules/column.astronomy.md` documents `tum_esm_utils.column.astronomy`.\n"
         "- This `AGENTS.md` file lists the documented modules and their module docstrings so "
         "agents can choose the narrowest API file before reading detailed references.\n\n"
-        "## Modules\n\n"
-        + "\n".join(module_summary_lines),
+        "## Modules\n\n" + "\n".join(module_summary_lines),
     )
 
 

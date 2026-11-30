@@ -39,9 +39,12 @@ def test_documentation_sync() -> None:
     doc_paths_before = get_generated_doc_paths()
     checksums_before: list[str] = [get_checksum(path) for path in doc_paths_before]
 
-    assert os.system(  # pyright: ignore[reportDeprecated]
-        f"{sys.executable} {os.path.join(PROJECT_DIR, 'docs', 'scripts', 'sync-docs.py')}"
-    ) == 0
+    assert (
+        os.system(  # pyright: ignore[reportDeprecated]
+            f"{sys.executable} {os.path.join(PROJECT_DIR, 'docs', 'sync.py')}"
+        )
+        == 0
+    )
 
     doc_paths_after = get_generated_doc_paths()
     checksums_after: list[str] = [get_checksum(path) for path in doc_paths_after]
