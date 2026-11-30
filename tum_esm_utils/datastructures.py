@@ -3,8 +3,9 @@
 Implements: `LazyDict`, `RingList`, `merge_dicts`"""
 
 from __future__ import annotations
-from typing import Any, TypeVar, Generic, Callable
 
+from collections.abc import Callable
+from typing import Any, Generic, TypeVar
 
 KeyType = TypeVar("KeyType", int, str, bytes)
 ValueType = TypeVar("ValueType")

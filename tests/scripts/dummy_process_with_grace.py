@@ -1,6 +1,6 @@
-from typing import Any
-import time
 import signal
+import time
+from typing import Any
 
 print("starting")
 

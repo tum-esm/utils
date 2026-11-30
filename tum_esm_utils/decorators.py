@@ -3,9 +3,12 @@
 Implements: `with_filelock`"""
 
 from __future__ import annotations
-from typing import Any, Callable, TypeVar, cast
-import filelock
+
 import functools
+from collections.abc import Callable
+from typing import Any, TypeVar, cast
+
+import filelock
 
 F = TypeVar("F", bound=Callable[..., Any])
 

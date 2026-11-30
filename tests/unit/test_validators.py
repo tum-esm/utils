@@ -1,8 +1,10 @@
 import random
+
 import pydantic
 import pytest
+
 import tum_esm_utils.files
-from tum_esm_utils.validators import StrictFilePath, StrictDirectoryPath, Version, StrictIPv4Adress
+from tum_esm_utils.validators import StrictDirectoryPath, StrictFilePath, StrictIPv4Adress, Version
 
 
 @pytest.mark.order(3)

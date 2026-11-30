@@ -3,8 +3,10 @@
 Implements: `StrictFilePath`, `StrictDirectoryPath`"""
 
 from __future__ import annotations
-from typing import Literal, Optional
+
 import os
+from typing import Literal
+
 import pydantic
 
 
@@ -99,7 +101,7 @@ class Version(pydantic.RootModel[str]):
         """Return the version string as a number, i.e. MAJOR.MINOR.PATCH..."""
         return self.root
 
-    def _split(self) -> tuple[int, int, int, Optional[tuple[Literal["alpha", "beta", "rc"], int]]]:
+    def _split(self) -> tuple[int, int, int, tuple[Literal["alpha", "beta", "rc"], int] | None]:
         """Split the version string into MAJOR, MINOR, PATCH, and TAG"""
         version, tag = self.root.split("-") if "-" in self.root else (self.root, "")
         major, minor, patch = map(int, version.split("."))

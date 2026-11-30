@@ -1,10 +1,13 @@
 """Types for interacting with OPUS files."""
 
 from __future__ import annotations
-from typing import Any, Literal, Optional
-import math
+
 import datetime
+import math
+from typing import Any, Literal
+
 import pydantic
+
 import tum_esm_utils.timing
 
 
@@ -20,7 +23,7 @@ class OpusHeader(pydantic.BaseModel):
 
 
 class OpusParameterBlock(pydantic.BaseModel):
-    data: dict[str, Optional[str | float | int]]
+    data: dict[str, str | float | int | None]
     data_types: dict[str, int]
     parameter_order: list[str]
     raw_data: bytes

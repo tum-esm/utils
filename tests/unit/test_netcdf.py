@@ -1,9 +1,11 @@
-import pytest
-import tempfile
 import os
-import numpy as np
+import tempfile
+
 import netCDF4 as nc
+import numpy as np
+import pytest
 import scipy.ndimage
+
 import tum_esm_utils.files
 from tum_esm_utils.netcdf import NetCDFFile
 

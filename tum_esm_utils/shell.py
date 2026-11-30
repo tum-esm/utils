@@ -5,16 +5,17 @@ cases.
 Implements: `run_shell_command`, `CommandLineException`,
 `get_hostname`, `get_commit_sha`, `change_file_permissions`"""
 
-from typing import Callable, Literal, Optional
 import os
 import re
 import subprocess
+from collections.abc import Callable
+from typing import Literal
 
 
 class CommandLineException(Exception):
     """Exception raised for errors in the command line."""
 
-    def __init__(self, value: str, details: Optional[str] = None) -> None:
+    def __init__(self, value: str, details: str | None = None) -> None:
         self.value = value
         self.details = details
         Exception.__init__(self)
@@ -25,9 +26,9 @@ class CommandLineException(Exception):
 
 def run_shell_command(
     command: str,
-    working_directory: Optional[str] = None,
-    executable: Optional[str] = "/bin/bash",
-    environment_variables: Optional[dict[str, str]] = None,
+    working_directory: str | None = None,
+    executable: str | None = "/bin/bash",
+    environment_variables: dict[str, str] | None = None,
 ) -> str:
     """runs a shell command and raises a `CommandLineException`
     if the return code is not zero, returns the stdout. Uses
@@ -76,7 +77,7 @@ def get_hostname() -> str:
     return (raw.split(".")[0]) if ("." in raw) else raw
 
 
-def get_commit_sha(variant: Literal["short", "long"] = "short") -> Optional[str]:
+def get_commit_sha(variant: Literal["short", "long"] = "short") -> str | None:
     """Get the current commit sha of the repository. Returns
     `None` if there is not git repository in any parent directory.
 

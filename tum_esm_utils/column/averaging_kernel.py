@@ -1,8 +1,11 @@
 """Functions to store, load and apply a column averaging kernel."""
 
 from __future__ import annotations
-from typing import Any, Optional
+
+from typing import Any
+
 import numpy as np
+
 import tum_esm_utils.files
 
 
@@ -13,7 +16,7 @@ class ColumnAveragingKernel:
         self,
         szas: np.ndarray[Any, Any],
         pressures: np.ndarray[Any, Any],
-        aks: Optional[np.ndarray[Any, Any]] = None,
+        aks: np.ndarray[Any, Any] | None = None,
     ) -> None:
         """Initialize the ColumnAveragingKernel.
         Args:
@@ -31,7 +34,7 @@ class ColumnAveragingKernel:
             self.aks = aks
         else:
             self.aks = np.zeros((len(szas), len(pressures)), dtype=np.float64)
-        self.spline: Optional[scipy.interpolate.RectBivariateSpline] = None
+        self.spline: scipy.interpolate.RectBivariateSpline | None = None
 
     def apply(
         self,

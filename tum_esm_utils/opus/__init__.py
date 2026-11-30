@@ -16,7 +16,6 @@ Credits to Friedrich Klappenbach (friedrich.klappenbach@tum.de) for decoding the
 format."""
 
 from . import file_interface as file_interface
-from .file_interface import OpusFile as OpusFile
-
 from . import http_interface as http_interface
+from .file_interface import OpusFile as OpusFile
 from .http_interface import OpusHTTPInterface as OpusHTTPInterface

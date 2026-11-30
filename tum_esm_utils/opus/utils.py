@@ -1,12 +1,15 @@
 """Utilities for interacting with OPUS files."""
 
 from __future__ import annotations
-from typing import Optional, TypeVar
-import warnings
-import numpy as np
-import numpy.typing as npt
+
 import io
 import struct
+import warnings
+from typing import TypeVar
+
+import numpy as np
+import numpy.typing as npt
+
 from . import types
 
 # Define constants
@@ -88,7 +91,7 @@ def read_opus_block(
             raise RuntimeError(f"Expected a {expected_block_type}, but got a {type(block)}")
         return block
 
-    data: dict[str, Optional[int | float | str]] = {}
+    data: dict[str, int | float | str | None] = {}
     data_types: dict[str, int] = {}
     parameter_order: list[str] = []
 
@@ -103,7 +106,7 @@ def read_opus_block(
 
         parameter_name = pname[:-1].decode("utf-8")  # Remove '\0' terminator
         offset += struct.calcsize(fmt1)
-        value: Optional[int | float | str] = None
+        value: int | float | str | None = None
 
         # Try to read the following values
         if rs > 0:

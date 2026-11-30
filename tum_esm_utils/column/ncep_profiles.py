@@ -2,7 +2,6 @@
 
 import polars as pl
 
-
 # fmt: off
 map_columns = [
     "Height", "Temp", "Pressure", "Density", "h2o", "hdo", "co2", "n2o", "co", "ch4", "hf", "o2",

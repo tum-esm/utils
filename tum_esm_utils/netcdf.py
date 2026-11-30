@@ -10,8 +10,9 @@ pip install "tum_esm_utils[netcdf]"
 uv add "tum_esm_utils[netcdf]"
 ```"""
 
-from typing import Any, Literal, Optional
 import os
+from typing import Any, Literal
+
 import netCDF4 as nc
 
 
@@ -79,26 +80,25 @@ class NetCDFFile:
         name: str,
         dimensions: tuple[nc.Dimension | str, ...],
         units: str,
-        long_name: Optional[str] = None,
-        description: Optional[str] = None,
-        fill_value: Optional[float | int] = None,
+        long_name: str | None = None,
+        description: str | None = None,
+        fill_value: float | None = None,
         chunk_dimensions: list[str] = [],
         datatype: Literal["f4", "f8", "i4", "i8"] = "f4",
         zlib: bool = True,
-        compression: Optional[
-            Literal[
-                "zlib",
-                "szip",
-                "zstd",
-                "bzip2",
-                "blosc_lz",
-                "blosc_lz4",
-                "blosc_lz4hc",
-                "blosc_zlib",
-                "blosc_zstd",
-            ]
-        ] = None,
-        compression_level: Optional[int] = 2,
+        compression: Literal[
+            "zlib",
+            "szip",
+            "zstd",
+            "bzip2",
+            "blosc_lz",
+            "blosc_lz4",
+            "blosc_lz4hc",
+            "blosc_zlib",
+            "blosc_zstd",
+        ]
+        | None = None,
+        compression_level: int | None = 2,
     ) -> None:
         """Create a new variable in the NetCDF file.
 
@@ -190,7 +190,7 @@ class NetCDFFile:
     def import_dimension(
         self,
         dimension: nc.Dimension,
-        new_name: Optional[str] = None,
+        new_name: str | None = None,
     ) -> None:
         """Import a dimension from another NetCDF file.
 
@@ -208,7 +208,7 @@ class NetCDFFile:
     def import_variable(
         self,
         variable: "nc.Variable[Any]",
-        new_name: Optional[str] = None,
+        new_name: str | None = None,
         zlib: bool = True,
         compression_level: int = 2,
     ) -> None:

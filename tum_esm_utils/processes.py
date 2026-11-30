@@ -4,11 +4,12 @@ Implements: `get_process_pids`, `start_background_process`,
 `terminate_process`"""
 
 from __future__ import annotations
-from typing import Optional
+
 import os
-import time
-import psutil
 import subprocess
+import time
+
+import psutil
 
 
 def get_process_pids(script_path: str) -> list[int]:
@@ -73,7 +74,7 @@ def start_background_process(
 
 def terminate_process(
     script_path: str,
-    termination_timeout: Optional[int] = None,
+    termination_timeout: int | None = None,
 ) -> list[int]:
     """Terminate all processes that have the given script as their
     entrypoint. Returns the list of terminated PIDs.

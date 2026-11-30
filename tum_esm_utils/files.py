@@ -6,13 +6,15 @@ Implements: `load_file`, `dump_file`, `load_json_file`,
 `expect_file_contents`, `render_directory_tree`, `list_directory`"""
 
 from __future__ import annotations
-from typing import Any, Optional
+
 import fnmatch
-import re
-import traceback
 import hashlib
 import json
 import os
+import re
+import traceback
+from typing import Any
+
 import tum_esm_utils.shell
 
 
@@ -46,7 +48,7 @@ def load_json_file(path: str) -> Any:
         return json.load(f)
 
 
-def dump_json_file(path: str, content: Any, indent: Optional[int] = 4) -> None:
+def dump_json_file(path: str, content: Any, indent: int | None = 4) -> None:
     """Dump content to a JSON file."""
     with open(path, "w") as f:
         json.dump(content, f, indent=indent)
@@ -207,11 +209,11 @@ def expect_file_contents(
 def render_directory_tree(
     root: str,
     ignore: list[str] = [],
-    max_depth: Optional[int] = None,
-    root_alias: Optional[str] = None,
-    directory_prefix: Optional[str] = "📁 ",
-    file_prefix: Optional[str] = "📄 ",
-) -> Optional[str]:
+    max_depth: int | None = None,
+    root_alias: str | None = None,
+    directory_prefix: str | None = "📁 ",
+    file_prefix: str | None = "📄 ",
+) -> str | None:
     """Render a file tree as a string.
 
     Example:
@@ -297,8 +299,8 @@ def render_directory_tree(
 
 def list_directory(
     path: str,
-    regex: Optional[str] = None,
-    ignore: Optional[list[str]] = None,
+    regex: str | None = None,
+    ignore: list[str] | None = None,
     include_directories: bool = True,
     include_files: bool = True,
     include_links: bool = True,

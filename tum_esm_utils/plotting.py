@@ -12,17 +12,18 @@ uv add "tum_esm_utils[plotting]"
 
 # pyright: basic
 
-from typing import Generator, Optional, Any, Union
 import contextlib
+from collections.abc import Generator
+from typing import Any
 
-import matplotlib.pyplot as plt
-import matplotlib.gridspec
 import matplotlib.axes
+import matplotlib.gridspec
+import matplotlib.pyplot as plt
 from tailwind_colors import TAILWIND_COLORS_HEX
 
 
 def apply_better_defaults(
-    font_family: Optional[str] = "Roboto",
+    font_family: str | None = "Roboto",
     load_system_fonts: bool = False,
 ) -> None:
     """Apply better defaults to matplotlib plots.
@@ -65,7 +66,7 @@ def apply_better_defaults(
 @contextlib.contextmanager
 def create_figure(
     path: str,
-    title: Optional[str] = None,
+    title: str | None = None,
     width: float = 10,
     height: float = 10,
     suptitle_y: float = 0.97,
@@ -104,9 +105,9 @@ def create_figure(
 def add_subplot(
     fig: plt.Figure,  # pyright: ignore[reportPrivateImportUsage]
     position: tuple[int, int, int] | matplotlib.gridspec.SubplotSpec,
-    title: Optional[str] = None,
-    xlabel: Optional[str] = None,
-    ylabel: Optional[str] = None,
+    title: str | None = None,
+    xlabel: str | None = None,
+    ylabel: str | None = None,
     **kwargs: Any,
 ) -> plt.Axes:  # pyright: ignore[reportPrivateImportUsage]
     """Add a subplot to a figure.
@@ -160,14 +161,10 @@ def add_colorpatch_legend(
     handles: list[
         tuple[
             str,
-            Union[
-                str,
-                tuple[float, float, float],
-                tuple[float, float, float, float],
-            ],
+            str | tuple[float, float, float] | tuple[float, float, float, float],
         ]
     ],
-    ncols: Optional[int] = None,
+    ncols: int | None = None,
     location: str = "upper left",
     **kwargs: Any,
 ) -> None:

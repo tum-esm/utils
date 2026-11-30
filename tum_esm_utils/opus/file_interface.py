@@ -1,11 +1,13 @@
 """Functions for interacting with OPUS files."""
 
 from __future__ import annotations
-from typing import Optional, Literal
+
+import datetime
 import warnings
+from typing import Literal
+
 import numpy as np
 import numpy.typing as npt
-import datetime
 import pydantic
 
 from . import types, utils
@@ -21,7 +23,7 @@ class OpusFile(pydantic.BaseModel):
     header: types.OpusHeader
     channel_parameters: list[types.OpusChannelParameters]
     measurement_times: list[datetime.datetime]
-    interferogram: Optional[npt.NDArray[np.float64]] = pydantic.Field(default=None, exclude=True)
+    interferogram: npt.NDArray[np.float64] | None = pydantic.Field(default=None, exclude=True)
 
     # serialization of measurement times
     @pydantic.field_serializer("measurement_times")
@@ -79,7 +81,7 @@ class OpusFile(pydantic.BaseModel):
                 "DBTORGPAR": [],
             }
             for i, ode in enumerate(opus_dirs):
-                for key in block_indices.keys():
+                for key in block_indices:
                     if ode.block_category == key:
                         block_indices[key].append(i)
 
@@ -136,7 +138,7 @@ class OpusFile(pydantic.BaseModel):
                 ).data
                 channel_parameters.append(p)
 
-            interferogram: Optional[npt.NDArray[np.float64]] = None
+            interferogram: npt.NDArray[np.float64] | None = None
 
             # validate = only check if the block is fully present
             if interferogram_mode == "validate":

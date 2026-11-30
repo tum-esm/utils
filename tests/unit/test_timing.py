@@ -1,11 +1,13 @@
 from __future__ import annotations
+
+import datetime
 import os
 import time
-from typing import Callable
+from collections.abc import Callable
 
 import pytest
+
 import tum_esm_utils.timing
-import datetime
 
 DURATION = 0.75
 

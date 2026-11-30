@@ -22,16 +22,38 @@ import os
 if os.getenv("TUM_ESM_UTILS_EXPLICIT_IMPORTS") != "1":
     from . import (
         code as code,
+    )
+    from . import (
         datastructures as datastructures,
+    )
+    from . import (
         decorators as decorators,
+    )
+    from . import (
         files as files,
+    )
+    from . import (
         mathematics as mathematics,
+    )
+    from . import (
         processes as processes,
+    )
+    from . import (
         shell as shell,
+    )
+    from . import (
         sqlitelock as sqlitelock,
+    )
+    from . import (
         system as system,
+    )
+    from . import (
         text as text,
+    )
+    from . import (
         timing as timing,
+    )
+    from . import (
         validators as validators,
     )
 

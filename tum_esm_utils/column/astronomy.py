@@ -1,7 +1,8 @@
 """Functions to perform astronomical calculations"""
 
-from typing import Any
 import datetime
+from typing import Any
+
 import tum_esm_utils.files
 
 
@@ -11,7 +12,7 @@ class Astronomy:
     def __init__(self) -> None:
         """Initializes the Astronomy class, downloads the latest `de421.bsp` dataset."""
 
-        import skyfield.api # pyright: ignore[reportMissingTypeStubs]
+        import skyfield.api  # pyright: ignore[reportMissingTypeStubs]
 
         self.planets: Any = skyfield.api.Loader(tum_esm_utils.files.rel_to_abs_path("."))(
             "de421.bsp"
@@ -29,7 +30,7 @@ class Astronomy:
     ) -> tuple[float, float]:
         """Computes current sun elevation and azimuth in degrees."""
 
-        import skyfield.api # pyright: ignore[reportMissingTypeStubs]
+        import skyfield.api  # pyright: ignore[reportMissingTypeStubs]
 
         skyfield_dt = self.timescale.from_datetime(dt) # pyright: ignore[reportUnknownMemberType]
         skyfield_location = self.earth + skyfield.api.wgs84.latlon( # pyright: ignore[reportUnknownMemberType]

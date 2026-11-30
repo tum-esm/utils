@@ -4,11 +4,13 @@ Implements: `get_cpu_usage`, `get_memory_usage`, `get_disk_space`,
 `get_system_battery`, `get_last_boot_time`, `get_utc_offset`"""
 
 from __future__ import annotations
-from typing import Any, Optional
+
+import datetime
 import os
 import time
+from typing import Any
+
 import psutil
-import datetime
 
 
 def get_cpu_usage() -> list[float]:
@@ -50,7 +52,7 @@ def get_disk_space(path: str = "/") -> float:
     return psutil.disk_usage(path).percent
 
 
-def get_system_battery() -> Optional[int]:
+def get_system_battery() -> int | None:
     """Checks the system battery.
 
     Returns:

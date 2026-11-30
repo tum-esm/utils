@@ -1,13 +1,14 @@
 from __future__ import annotations
-from typing import Optional
+
+import multiprocessing
 import os
-import time
 import queue
+import threading
+import time
 
 import pytest
+
 import tum_esm_utils.decorators
-import multiprocessing
-import threading
 
 multiprocessing.set_start_method("spawn", force=True)
 
@@ -32,7 +33,7 @@ def count_queue_items(q: queue.Queue[int]) -> int:
 
 
 @tum_esm_utils.decorators.with_filelock(lockfile_path=lockfile_path, timeout=TIMEOUT_UNIT * 2)
-def f(delay: int = 0, q: Optional[queue.Queue[int]] = None) -> int:
+def f(delay: int = 0, q: queue.Queue[int] | None = None) -> int:
     """this funtion will sleep for the amount passed as `delay`, put
     1 into the passed queue (optional) and return 1. It will raise a
     timeout exception when the filelock-aquiring takes longer than

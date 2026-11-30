@@ -11,14 +11,17 @@ uv add "tum_esm_utils[em27]"
 ```"""
 
 from __future__ import annotations
-from typing import Literal
-from typing_extensions import deprecated
+
 import os
 import subprocess
+from typing import Literal
+
 import filelock
-import tum_esm_utils.text
 import polars as pl
 from tailwind_colors import TAILWIND_COLORS_HEX as TCH
+from typing_extensions import deprecated
+
+import tum_esm_utils.text
 
 _PARSER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "opus_file_validator")
 
@@ -94,15 +97,13 @@ def detect_corrupt_opus_files(
         )
 
     # list directory files
-    filepaths = list(
-        sorted(
+    filepaths = sorted(
             [
                 fp
                 for fp in [f"{ifg_directory}/{x}" for x in os.listdir(ifg_directory)]
                 if os.path.isfile(fp)
             ]
         )
-    )
 
     # write input file for parser in a semaphore
     with filelock.FileLock(f"{_PARSER_DIR}/opus_file_validator.lock"):

@@ -3,14 +3,16 @@
 Implements: `date_range`, `ensure_section_duration`, `set_alarm`,
 `clear_alarm`, `wait_for_condition`, `ExponentialBackoff`"""
 
-import os
-from typing import Any, Callable, Generator, Literal, Optional
 import contextlib
 import datetime
+import math
+import os
 import re
 import signal
 import time
-import math
+from collections.abc import Callable, Generator
+from typing import Any, Literal
+
 import pytz
 
 
@@ -106,7 +108,7 @@ def clear_alarm() -> None:
 
 def parse_timezone_string(
     timezone_string: str,
-    dt: Optional[datetime.datetime] = None,
+    dt: datetime.datetime | None = None,
 ) -> float:
     """Parse a timezone string and return the offset in hours.
 
@@ -229,7 +231,7 @@ def parse_iso_8601_datetime(s: str) -> datetime.datetime:
 def datetime_span_intersection(
     dt_span_1: tuple[datetime.datetime, datetime.datetime],
     dt_span_2: tuple[datetime.datetime, datetime.datetime],
-) -> Optional[tuple[datetime.datetime, datetime.datetime]]:
+) -> tuple[datetime.datetime, datetime.datetime] | None:
     """Check if two datetime spans overlap.
 
     Args:
@@ -262,7 +264,7 @@ def datetime_span_intersection(
 def date_span_intersection(
     d_span_1: tuple[datetime.date, datetime.date],
     d_span_2: tuple[datetime.date, datetime.date],
-) -> Optional[tuple[datetime.date, datetime.date]]:
+) -> tuple[datetime.date, datetime.date] | None:
     """Check if two date spans overlap. This functions behaves
     differently from `datetime_span_intersection` in that it
     returns a single point as an intersection if the two date
@@ -312,7 +314,7 @@ class ExponentialBackoff:
 
     def __init__(
         self,
-        log_info: Optional[Callable[[str], None]] = None,
+        log_info: Callable[[str], None] | None = None,
         buckets: list[int] = [60, 240, 900, 3600, 14400],
     ) -> None:
         """Create a new exponential backoff object.
@@ -326,7 +328,7 @@ class ExponentialBackoff:
         self.bucket_index = 0  # index of the next wait time bucket
         self.log_info = log_info
 
-    def sleep(self, max_sleep_time: Optional[float] = None) -> float:
+    def sleep(self, max_sleep_time: float | None = None) -> float:
         """Wait and increase the wait time to the next bucket.
 
         Args:

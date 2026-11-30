@@ -1,9 +1,11 @@
 """Provides a HTTP interface to OPUS."""
 
 from __future__ import annotations
-from typing import Literal, Optional
+
 import os
 import time
+from typing import Literal
+
 import tenacity
 
 
@@ -71,13 +73,13 @@ class OpusHTTPInterface:
 
         import socket
 
-        answer_lines: Optional[list[str]] = None
+        answer_lines: list[str] | None = None
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.settimeout(timeout)
             s.connect(("localhost", 80))
             url = f"/OpusCommand.htm?{request.replace(' ', '%20')}"
-            s.sendall(f"GET {url}\r\nHost: localhost\r\n\r\n".encode("utf-8"))
+            s.sendall(f"GET {url}\r\nHost: localhost\r\n\r\n".encode())
             answer = s.recv(4096).decode("utf-8").strip("\r\n\t ")
             answer_lines = [l.strip(" \r\t") for l in answer.split("\n")]
             answer_lines = [l for l in answer_lines if len(l) > 0]
@@ -248,7 +250,7 @@ class OpusHTTPInterface:
             raise ConnectionError(f"Invalid response from OPUS HTTP interface: {answer}")
 
     @staticmethod
-    def write_parameter(parameter: str, value: str | int | float) -> None:
+    def write_parameter(parameter: str, value: str | float) -> None:
         """Update the value of a parameter."""
         OpusHTTPInterface.request(f"WRITE_PARAMETER {parameter} {value}", expect_ok=True)
 
@@ -285,7 +287,7 @@ class OpusHTTPInterface:
         OpusHTTPInterface.request(f"SET_{mode.upper()}_MODE", expect_ok=True)
 
     @staticmethod
-    def command_line(command: str) -> Optional[str]:
+    def command_line(command: str) -> str | None:
         """Execute a command line command, i.e. `COMMAND_LINE <command>`."""
         answer = OpusHTTPInterface.request(f"COMMAND_LINE {command}", expect_ok=True)
         return None if len(answer) == 1 else answer[1]

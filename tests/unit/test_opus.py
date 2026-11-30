@@ -1,9 +1,10 @@
 import os
+
 import numpy as np
 import pytest
-import tum_esm_utils.opus
-import tum_esm_utils.files
 
+import tum_esm_utils.files
+import tum_esm_utils.opus
 
 IFG_DIR = tum_esm_utils.files.rel_to_abs_path("../data/ifgs")
 IFG1 = os.path.join(IFG_DIR, "md20220409s0e00a.0198")

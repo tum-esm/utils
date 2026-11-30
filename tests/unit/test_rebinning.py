@@ -1,6 +1,8 @@
 import time
+
 import numpy as np
 import pytest
+
 import tum_esm_utils.rebinning
 
 

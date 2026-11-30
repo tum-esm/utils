@@ -5,11 +5,12 @@ Implements: `get_random_string`, `pad_string`, `is_date_string`,
 `replace_consecutive_characters`, `RandomLabelGenerator`"""
 
 from __future__ import annotations
-from typing import Literal
-import re
+
 import datetime
 import random
+import re
 import string
+from typing import Literal
 
 
 def get_random_string(length: int, forbidden: list[str] = []) -> str:

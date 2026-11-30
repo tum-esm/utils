@@ -1,7 +1,7 @@
-from typing import Any, Optional
 import os
-import time
 import sqlite3
+import time
+from typing import Any
 
 
 class SQLiteLock:
@@ -53,7 +53,7 @@ class SQLiteLock:
         # open the connection
         self.conn: sqlite3.Connection = sqlite3.connect(filepath, timeout=0, isolation_level=None)
 
-    def acquire(self, timeout: Optional[float] = None) -> None:
+    def acquire(self, timeout: float | None = None) -> None:
         """Acquire the lock.
 
         Args:

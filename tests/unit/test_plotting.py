@@ -2,7 +2,9 @@
 
 import os
 import platform
+
 import pytest
+
 import tum_esm_utils.files
 import tum_esm_utils.plotting
 

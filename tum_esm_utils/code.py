@@ -2,16 +2,16 @@
 
 Implements: `request_github_file`, `request_gitlab_file`"""
 
-from typing import Optional
 import json
 import os
+
 import tum_esm_utils.shell
 
 
 def request_github_file(
     repository: str,
     filepath: str,
-    access_token: Optional[str] = None,
+    access_token: str | None = None,
     branch_name: str = "main",
     timeout: int = 10,
 ) -> str:
@@ -51,8 +51,8 @@ def download_github_release_asset(
     repository: str,
     asset_name: str,
     dst_dir: str,
-    final_name: Optional[str] = None,
-    access_token: Optional[str] = None,
+    final_name: str | None = None,
+    access_token: str | None = None,
     force: bool = False,
 ) -> None:
     """Downloads a specific asset from the latest release of a GitHub repository.
@@ -79,13 +79,13 @@ def download_github_release_asset(
     try:
         releases = json.loads(
             tum_esm_utils.shell.run_shell_command(
-                (
+                
                     "curl -L "
                     + '-H "Accept: application/vnd.github+json" '
                     + (f'-H "Authorization: Bearer {access_token}" ' if access_token else "")
                     + ' -H "X-GitHub-Api-Version: 2022-11-28" '
                     + f"https://api.github.com/repos/{repository}/releases"
-                )
+                
             )
         )
     except:
@@ -103,7 +103,7 @@ def download_github_release_asset(
                 f"Invalid release format in repository '{repository}'. Release: {releases}"
             )
 
-    url: Optional[str] = None
+    url: str | None = None
     for o in sorted(releases, key=lambda x: x["published_at"], reverse=True):  # type: ignore
         for asset in o["assets"]:  # pyright: ignore[reportUnknownVariableType]
             if asset["name"] == asset_name:
@@ -132,7 +132,7 @@ def download_github_release_asset(
 def request_gitlab_file(
     repository: str,
     filepath: str,
-    access_token: Optional[str] = None,
+    access_token: str | None = None,
     branch_name: str = "main",
     hostname: str = "gitlab.com",
     timeout: int = 10,

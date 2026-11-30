@@ -7,7 +7,6 @@ the full Python environment on the CI server for the documentation build."""
 import hashlib
 import os
 import sys
-from typing import List
 
 import pytest
 
@@ -38,14 +37,14 @@ def get_checksum(path: str) -> str:
 @pytest.mark.skipif(os.name != "posix", reason="Flaky on Windows")
 def test_documentation_sync() -> None:
     doc_paths_before = get_generated_doc_paths()
-    checksums_before: List[str] = [get_checksum(path) for path in doc_paths_before]
+    checksums_before: list[str] = [get_checksum(path) for path in doc_paths_before]
 
     assert os.system(  # pyright: ignore[reportDeprecated]
         f"{sys.executable} {os.path.join(PROJECT_DIR, 'docs', 'scripts', 'sync-docs.py')}"
     ) == 0
 
     doc_paths_after = get_generated_doc_paths()
-    checksums_after: List[str] = [get_checksum(path) for path in doc_paths_after]
+    checksums_after: list[str] = [get_checksum(path) for path in doc_paths_after]
 
     assert doc_paths_before == doc_paths_after
     assert "".join(checksums_before) == "".join(checksums_after)

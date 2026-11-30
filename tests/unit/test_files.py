@@ -1,6 +1,8 @@
 import os
 import tempfile
+
 import pytest
+
 import tum_esm_utils.files
 
 PROJECT_DIR = tum_esm_utils.files.get_parent_dir_path(__file__, current_depth=3)
@@ -40,8 +42,7 @@ def test_read_last_n_lines() -> None:
     with tempfile.TemporaryDirectory() as d:
         filepath = os.path.join(d, "file.txt")
         with open(filepath, "w") as f:
-            for i in range(10):
-                f.write(f"{i} {'c' * (i + 1)}\n")
+            f.writelines(f"{i} {'c' * (i + 1)}\n" for i in range(10))
 
         r1 = tum_esm_utils.files.read_last_n_lines(
             filepath,
@@ -68,8 +69,7 @@ def test_read_last_n_lines() -> None:
         ]
 
         with open(filepath, "w") as f:
-            for i in range(3):
-                f.write(f"{i} {'c' * (i + 1)}\n")
+            f.writelines(f"{i} {'c' * (i + 1)}\n" for i in range(3))
 
         r3 = tum_esm_utils.files.read_last_n_lines(
             filepath,
