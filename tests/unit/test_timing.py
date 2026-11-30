@@ -232,7 +232,7 @@ def test_parse_iso_8601_datetime() -> None:
         datetime.timezone.utc
     )
 
-    assert all([dt == dts[0] for dt in dts[1:]])
+    assert all(dt == dts[0] for dt in dts[1:])
 
     strings = [
         "2019-07-05T03:01:11Z",
@@ -246,7 +246,7 @@ def test_parse_iso_8601_datetime() -> None:
     dts[0] = dts[0].astimezone(datetime.timezone.utc) - datetime.timedelta(hours=3, minutes=40)
     dts[3] = dts[3] - datetime.timedelta(minutes=40)
 
-    assert all([dt == dts[0] for dt in dts[1:]])
+    assert all(dt == dts[0] for dt in dts[1:])
 
 
 @pytest.mark.order(3)

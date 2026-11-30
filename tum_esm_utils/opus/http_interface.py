@@ -171,8 +171,7 @@ class OpusHTTPInterface:
                 time.sleep(3)
 
         # the main thread always runs some common functions for some reason
-        if main_thread_id in active_thread_ids:
-            active_thread_ids.remove(main_thread_id)
+        active_thread_ids.discard(main_thread_id)
 
         # if there is any thread that is not the main thread, then a macro is running
         return len(active_thread_ids) > 0

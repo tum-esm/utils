@@ -1,7 +1,7 @@
 import os
 import sqlite3
 import time
-from typing import Any
+import types
 
 
 class SQLiteLock:
@@ -108,7 +108,12 @@ class SQLiteLock:
     def __enter__(self) -> None:
         self.acquire()
 
-    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        tb: types.TracebackType | None,
+    ) -> None:
         self.release()
 
     def __del__(self) -> None:

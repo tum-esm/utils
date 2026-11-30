@@ -44,8 +44,8 @@ def _compile_fortran_code(
         p = subprocess.run(
             command,
             shell=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            check=False,
+            capture_output=True,
             cwd=_PARSER_DIR,
             env=os.environ.copy(),
         )
@@ -98,12 +98,12 @@ def detect_corrupt_opus_files(
 
     # list directory files
     filepaths = sorted(
-            [
-                fp
-                for fp in [f"{ifg_directory}/{x}" for x in os.listdir(ifg_directory)]
-                if os.path.isfile(fp)
-            ]
-        )
+        [
+            fp
+            for fp in [f"{ifg_directory}/{x}" for x in os.listdir(ifg_directory)]
+            if os.path.isfile(fp)
+        ]
+    )
 
     # write input file for parser in a semaphore
     with filelock.FileLock(f"{_PARSER_DIR}/opus_file_validator.lock"):
@@ -126,8 +126,8 @@ def detect_corrupt_opus_files(
     process = subprocess.run(
         ["./opus_file_validator", input_file_path],
         cwd=_PARSER_DIR,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        capture_output=True,
+        check=False,
     )
     os.remove(input_file_path)
     stdout = process.stdout.decode()

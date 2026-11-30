@@ -95,7 +95,20 @@ ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 100
-lint.ignore = ["E712", "E731", "E722", "E741"]
+lint.ignore = [
+    "B006",
+    "C403",
+    "C405",
+    "E712",
+    "E731",
+    "E722",
+    "E741",
+    "FLY002",
+    "SIM102",
+    "TRY002",
+    "TRY004",
+    "UP031",
+]
 
 [tool.pyright]
 exclude = [".venv", "dist", "build"]

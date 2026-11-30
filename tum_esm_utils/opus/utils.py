@@ -45,7 +45,7 @@ def read_opus_header(f: io.BufferedReader) -> types.OpusHeader:
     x = struct.unpack("<dIII", f.read(struct.calcsize("<dIII")))
     assert len(x) >= 4
     return types.OpusHeader(
-        version=x[0],
+        version=int(x[0]),
         dir_pointer=x[1],
         max_dir_size=x[2],
         dir_size=x[3],

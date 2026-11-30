@@ -251,7 +251,7 @@ def render_directory_tree(
     Returns: The directory tree as a string. If the root directory is ignored, `None`.
     """
 
-    if any([fnmatch.fnmatch(os.path.basename(root), pattern) for pattern in ignore]):
+    if any(fnmatch.fnmatch(os.path.basename(root), pattern) for pattern in ignore):
         return None
 
     root_name = os.path.basename(root) if root_alias is None else root_alias
@@ -326,7 +326,7 @@ def list_directory(
     if regex is not None:
         files = [f for f in files if re.match(regex, f)]
     if ignore is not None:
-        files = [f for f in files if not any([fnmatch.fnmatch(f, pattern) for pattern in ignore])]
+        files = [f for f in files if not any(fnmatch.fnmatch(f, pattern) for pattern in ignore)]
     if not include_directories:
         files = [f for f in files if not os.path.isdir(os.path.join(path, f))]
     if not include_files:

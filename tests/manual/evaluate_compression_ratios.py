@@ -46,7 +46,7 @@ if __name__ == "__main__":
                 a.variables["temperature"][:] = random_temp
                 a.close()
                 last_good_compression_level = compression_level
-            except Exception:
+            except:
                 a.discard()
 
         for i in range(1, last_good_compression_level):

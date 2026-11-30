@@ -115,7 +115,7 @@ def terminate_process(
                     for p in processes_to_terminate:
                         if p.is_running():
                             p.kill()
-                if any([p.is_running() for p in processes_to_terminate]):
+                if any(p.is_running() for p in processes_to_terminate):
                     time.sleep(1)
                 else:
                     # all processes have gracefully terminated

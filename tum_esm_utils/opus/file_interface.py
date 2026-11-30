@@ -81,9 +81,9 @@ class OpusFile(pydantic.BaseModel):
                 "DBTORGPAR": [],
             }
             for i, ode in enumerate(opus_dirs):
-                for key in block_indices:
+                for key, value in block_indices.items():
                     if ode.block_category == key:
-                        block_indices[key].append(i)
+                        value.append(i)
 
             # write all blocks with empty category that are close to the expected length
             # to the interferogram block. ignore all other blocks
@@ -92,8 +92,8 @@ class OpusFile(pydantic.BaseModel):
             ]
             del block_indices[""]
 
-            for key in block_indices:
-                if len(block_indices[key]) == 0:
+            for key, value in block_indices.items():
+                if len(value) == 0:
                     raise RuntimeError(f"Could not find a {key} block!")
 
             # check number of blocks

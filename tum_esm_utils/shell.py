@@ -50,11 +50,11 @@ def run_shell_command(
     p = subprocess.run(
         command,
         shell=True,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        capture_output=True,
         cwd=working_directory,
         env=env,
         executable=executable,
+        check=False,
     )
     stdout = p.stdout.decode("utf-8", errors="replace").strip()
     stderr = p.stderr.decode("utf-8", errors="replace").strip()
@@ -93,6 +93,7 @@ def get_commit_sha(variant: Literal["short", "long"] = "short") -> str | None:
             ["git", "rev-parse", "--verify", "HEAD"] + (["--short"] if variant == "short" else []),
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
+            check=False,
         )
         stdout = p.stdout.decode().strip("\n ")
         assert p.returncode == 0
