@@ -31,7 +31,7 @@ keywords = [
     "pydoc-markdown",
 ]
 dependencies = [
-    "filelock>=3.18.0",
+    "filelock>=4.0.0",
     "psutil>=7.2.2",
     "pydantic>=2.11.3",
     "pytz>=2025.2",
@@ -47,7 +47,7 @@ documentation = "https://tum-esm-utils.netlify.app"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.3.5",
+    "pytest>=9.2.0",
     "pydocstyle>=6.3.0",
     "mypy>=2.4.1",
     "pydoc-markdown>=4.8.2",
