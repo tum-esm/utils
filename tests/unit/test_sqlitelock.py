@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import collections.abc
 import multiprocessing
 import os
+import pathlib
 import queue
 import threading
 import time
@@ -13,9 +15,7 @@ import tum_esm_utils.files
 import tum_esm_utils.sqlitelock
 
 lock_multiplier = 4
-multiprocessing.set_start_method("spawn", force=True)
 res_queue_th: queue.Queue[int] = queue.Queue()
-res_queue_mp: queue.Queue[int] = multiprocessing.Queue()  # type: ignore
 lockfile_path = tum_esm_utils.files.rel_to_abs_path("./pytest_sqlitelock_test.lock")
 
 
@@ -84,28 +84,37 @@ def test_sqlitelock_with_threading() -> None:
     assert not lock.is_locked(), "Lock should not be locked"
 
 
+def _assert_lock_times_out(filepath: str) -> None:
+    lock = tum_esm_utils.sqlitelock.SQLiteLock(filepath=filepath, timeout=0.2)
+    with pytest.raises(TimeoutError):
+        lock.acquire()
+
+
+def _assert_lock_can_be_acquired(filepath: str) -> None:
+    lock = tum_esm_utils.sqlitelock.SQLiteLock(filepath=filepath, timeout=0.2)
+    with lock:
+        assert lock.is_locked()
+
+
+def _run_in_child(check: collections.abc.Callable[[str], None], filepath: str) -> None:
+    worker = multiprocessing.get_context("spawn").Process(target=check, args=(filepath,))
+    worker.start()
+    worker.join(timeout=30)
+    if worker.is_alive():
+        worker.kill()
+        worker.join()
+        pytest.fail(f"{check.__name__} did not finish within 30 seconds")
+    assert worker.exitcode == 0, f"{check.__name__} exited with code {worker.exitcode}"
+
+
 @pytest.mark.order(4)
 @pytest.mark.multithreaded
-def test_filelock_with_multiprocessing() -> None:
-    lock = tum_esm_utils.sqlitelock.SQLiteLock(filepath=lockfile_path, timeout=1.5)
-    assert not lock.is_locked(), "Lock should not be locked"
+def test_filelock_with_multiprocessing(tmp_path: pathlib.Path) -> None:
+    filepath = str(tmp_path / "sqlitelock.lock")
+    lock = tum_esm_utils.sqlitelock.SQLiteLock(filepath=filepath)
 
-    t1 = multiprocessing.Process(target=f, kwargs={"delay": 1 * lock_multiplier, "q": res_queue_mp})
-    t2 = multiprocessing.Process(target=f, kwargs={"delay": 1 * lock_multiplier, "q": res_queue_mp})
-    t1.start()
-    t2.start()
-    t1.join()
-    t2.join()
-    assert count_queue_items(res_queue_mp) == 2
+    with lock:
+        _run_in_child(_assert_lock_times_out, filepath)
 
-    assert not lock.is_locked(), "Lock should not be locked"
-
-    t3 = multiprocessing.Process(target=f, kwargs={"delay": 2 * lock_multiplier, "q": res_queue_mp})
-    t4 = multiprocessing.Process(target=f, kwargs={"delay": 2 * lock_multiplier, "q": res_queue_mp})
-    t3.start()
-    t4.start()
-    t3.join()
-    t4.join()
-    assert count_queue_items(res_queue_mp) == 1
-
+    _run_in_child(_assert_lock_can_be_acquired, filepath)
     assert not lock.is_locked(), "Lock should not be locked"
