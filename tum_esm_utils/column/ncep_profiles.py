@@ -36,10 +36,9 @@ def load_ggg2020_map(filepath: str) -> pl.DataFrame:
             filepath,
             has_header=False,
             skip_rows=12,
-            infer_schema=False,
             separator="v",
-            schema={"full_str": pl.Utf8},
-            n_threads=1,
+            schema={"full_str": pl.String},
+            raise_if_empty=True,
         )
         .lazy()
         .with_columns(pl.col("full_str").str.split(",").alias("column_list"))
@@ -67,9 +66,8 @@ def load_ggg2020_mod(filepath: str) -> pl.DataFrame:
             filepath,
             has_header=False,
             skip_rows=7,
-            infer_schema=False,
-            schema={"full_str": pl.Utf8},
-            n_threads=1,
+            schema={"full_str": pl.String},
+            raise_if_empty=True,
         )
         .lazy()
         .with_columns(
@@ -94,9 +92,8 @@ def load_ggg2020_vmr(filepath: str) -> pl.DataFrame:
             filepath,
             has_header=False,
             skip_rows=8,
-            infer_schema=False,
-            schema={"full_str": pl.Utf8},
-            n_threads=1,
+            schema={"full_str": pl.String},
+            raise_if_empty=True,
         )
         .lazy()
         .with_columns(
