@@ -119,37 +119,46 @@ def test_netcdffile_append() -> None:
 @pytest.mark.order(3)
 @pytest.mark.slow
 @pytest.mark.skipif(os.name != "posix", reason="Not fully supported on Windows")
-def test_netcdffile_compression() -> None:
+@pytest.mark.parametrize(
+    "compression_type",
+    [
+        "zlib",
+        "szip",
+        "zstd",
+        "bzip2",
+        "blosc_lz",
+        "blosc_lz4",
+        "blosc_lz4hc",
+        "blosc_zlib",
+        "blosc_zstd",
+    ],
+)
+def test_netcdffile_compression(compression_type: str) -> None:
+    if compression_type != "zlib":
+        filter_name = compression_type.split("_", 1)[0]
+        with nc.Dataset("filter-check", mode="w", diskless=True) as dataset:
+            if not getattr(dataset, f"has_{filter_name}_filter")():
+                pytest.skip(f"netCDF4 {nc.__version__} has no {filter_name} filter")
+
     with tempfile.TemporaryDirectory() as tmpdirname:
         random_temp = np.random.normal(loc=300, scale=10, size=(10, 50, 50))
         random_temp = scipy.ndimage.gaussian_filter(random_temp, sigma=5)
-        for compression_type in [
-            "zlib",
-            "szip",
-            "zstd",
-            "bzip2",
-            "blosc_lz",
-            "blosc_lz4",
-            "blosc_lz4hc",
-            "blosc_zlib",
-            "blosc_zstd",
-        ]:
-            for compression_level in [1, 5, 9]:
-                a = NetCDFFile(
-                    os.path.join(tmpdirname, f"test-{compression_type}-{compression_level:02d}.nc"),
-                    mode="w",
-                )
-                a.create_dimension("time", 10)
-                a.create_dimension("lat", 50)
-                a.create_dimension("lon", 50)
-                a.create_variable(
-                    "temperature",
-                    dimensions=("time", "lat", "lon"),
-                    units="K",
-                    datatype="f8",
-                    compression=compression_type,  # type: ignore
-                    compression_level=compression_level,
-                    zlib=True,  # type: ignore
-                )
-                a.variables["temperature"][:] = random_temp
-                a.close()
+        for compression_level in [1, 5, 9]:
+            a = NetCDFFile(
+                os.path.join(tmpdirname, f"test-{compression_type}-{compression_level:02d}.nc"),
+                mode="w",
+            )
+            a.create_dimension("time", 10)
+            a.create_dimension("lat", 50)
+            a.create_dimension("lon", 50)
+            a.create_variable(
+                "temperature",
+                dimensions=("time", "lat", "lon"),
+                units="K",
+                datatype="f8",
+                compression=compression_type,  # type: ignore
+                compression_level=compression_level,
+                zlib=True,  # type: ignore
+            )
+            a.variables["temperature"][:] = random_temp
+            a.close()
