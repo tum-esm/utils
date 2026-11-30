@@ -4,24 +4,30 @@ import datetime
 import os
 import time
 from collections.abc import Callable
+from types import SimpleNamespace
 
 import pytest
 
 import tum_esm_utils.timing
 
-DURATION = 0.75
-
 
 @pytest.mark.order(4)
-def test_ensure_section_duration() -> None:
-    times: list[float] = []
-    for _ in range(3):
-        with tum_esm_utils.timing.ensure_section_duration(DURATION):
-            times.append(time.time())
+@pytest.mark.parametrize(
+    ("elapsed", "expected_sleeps"),
+    [(0.25, [0.5]), (0.75, []), (1.0, [])],
+)
+def test_ensure_section_duration(
+    monkeypatch: pytest.MonkeyPatch, elapsed: float, expected_sleeps: list[float]
+) -> None:
+    timestamps = iter((10.0, 10.0 + elapsed))
+    sleeps: list[float] = []
+    clock = SimpleNamespace(time=lambda: next(timestamps), sleep=sleeps.append)
+    monkeypatch.setattr(tum_esm_utils.timing, "time", clock)
 
-    assert len(times) == 3
-    assert (times[1] - times[0] - DURATION) < 0.02
-    assert (times[2] - times[1] - DURATION) < 0.02
+    with tum_esm_utils.timing.ensure_section_duration(0.75):
+        assert not sleeps
+
+    assert sleeps == expected_sleeps
 
 
 @pytest.mark.order(4)
