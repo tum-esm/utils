@@ -32,7 +32,7 @@ keywords = [
 ]
 dependencies = [
     "filelock>=3.18.0",
-    "psutil>=7.1.2",
+    "psutil>=7.2.2",
     "pydantic>=2.11.3",
     "pytz>=2025.2",
     "requests>=2.32.5",
@@ -51,7 +51,7 @@ dev = [
     "pydocstyle>=6.3.0",
     "mypy>=2.4.1",
     "pydoc-markdown>=4.8.2",
-    "types-psutil>=7.0.0.20251001",
+    "types-psutil==7.2.2.20260906",    # Newer stubs use FloatInt, which Pyright 1.1.414 cannot resolve.
     "types-requests>=2.32.0.20250328",
     "types-pytz>=2025.2.0.20250326",
     "ruff>=0.17.6",
