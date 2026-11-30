@@ -26,18 +26,18 @@ def test_request_github_file() -> None:
     assert len(c2.replace(" ", "")) > 0, "String c2 is empty"
 
     c3 = tum_esm_utils.code.request_gitlab_file(
-        repository="coccon-kit/proffastpylot",
+        repository="gitlab-org/gitlab",
         filepath="README.md",
         branch_name="master",
-        hostname="gitlab.eudat.eu",
+        hostname="gitlab.com",
     )
     assert len(c3.replace(" ", "")) > 0, "String c3 is empty"
 
     c4 = tum_esm_utils.code.request_gitlab_file(
-        repository="coccon-kit/proffastpylot",
-        filepath="prfpylot/ILSList.csv",
+        repository="gitlab-org/gitlab",
+        filepath="lib/gitlab.rb",
         branch_name="master",
-        hostname="gitlab.eudat.eu",
+        hostname="gitlab.com",
     )
     assert len(c4.replace(" ", "")) > 0, "String c4 is empty"
 
