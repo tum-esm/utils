@@ -11,7 +11,7 @@ Implements: `request_github_file`, `request_gitlab_file`
 ```python
 def request_github_file(repository: str,
                         filepath: str,
-                        access_token: Optional[str] = None,
+                        access_token: str | None = None,
                         branch_name: str = "main",
                         timeout: int = 10) -> str
 ```
@@ -39,8 +39,8 @@ Raises an HTTPError if the response status code is not 200.
 def download_github_release_asset(repository: str,
                                   asset_name: str,
                                   dst_dir: str,
-                                  final_name: Optional[str] = None,
-                                  access_token: Optional[str] = None,
+                                  final_name: str | None = None,
+                                  access_token: str | None = None,
                                   force: bool = False) -> None
 ```
 
@@ -63,7 +63,7 @@ Not supported on windows!
 ```python
 def request_gitlab_file(repository: str,
                         filepath: str,
-                        access_token: Optional[str] = None,
+                        access_token: str | None = None,
                         branch_name: str = "main",
                         hostname: str = "gitlab.com",
                         timeout: int = 10) -> str

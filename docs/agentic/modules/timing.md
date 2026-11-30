@@ -78,7 +78,7 @@ Clear the alarm set by `set_alarm`.
 
 ```python
 def parse_timezone_string(timezone_string: str,
-                          dt: Optional[datetime.datetime] = None) -> float
+                          dt: datetime.datetime | None = None) -> float
 ```
 
 Parse a timezone string and return the offset in hours.
@@ -146,7 +146,7 @@ def datetime_span_intersection(
     dt_span_1: tuple[datetime.datetime,
                      datetime.datetime], dt_span_2: tuple[datetime.datetime,
                                                           datetime.datetime]
-) -> Optional[tuple[datetime.datetime, datetime.datetime]]
+) -> tuple[datetime.datetime, datetime.datetime] | None
 ```
 
 Check if two datetime spans overlap.
@@ -170,7 +170,7 @@ def date_span_intersection(
     d_span_1: tuple[datetime.date,
                     datetime.date], d_span_2: tuple[datetime.date,
                                                     datetime.date]
-) -> Optional[tuple[datetime.date, datetime.date]]
+) -> tuple[datetime.date, datetime.date] | None
 ```
 
 Check if two date spans overlap. This functions behaves
@@ -217,7 +217,7 @@ while True:
 ##### `__init__`
 
 ```python
-def __init__(log_info: Optional[Callable[[str], None]] = None,
+def __init__(log_info: Callable[[str], None] | None = None,
              buckets: list[int] = [60, 240, 900, 3600, 14400]) -> None
 ```
 
@@ -232,7 +232,7 @@ Create a new exponential backoff object.
 ##### `sleep`
 
 ```python
-def sleep(max_sleep_time: Optional[float] = None) -> float
+def sleep(max_sleep_time: float | None = None) -> float
 ```
 
 Wait and increase the wait time to the next bucket.

@@ -17,7 +17,7 @@ uv add "tum_esm_utils[plotting]"
 ##### `apply_better_defaults`
 
 ```python
-def apply_better_defaults(font_family: Optional[str] = "Roboto",
+def apply_better_defaults(font_family: str | None = "Roboto",
                           load_system_fonts: bool = False) -> None
 ```
 
@@ -36,7 +36,7 @@ Apply better defaults to matplotlib plots.
 ```python
 @contextlib.contextmanager
 def create_figure(path: str,
-                  title: Optional[str] = None,
+                  title: str | None = None,
                   width: float = 10,
                   height: float = 10,
                   suptitle_y: float = 0.97,
@@ -70,9 +70,9 @@ with create_figure("path/to/figure.png", title="Title") as fig:
 def add_subplot(fig: plt.Figure,
                 position: tuple[int, int, int]
                 | matplotlib.gridspec.SubplotSpec,
-                title: Optional[str] = None,
-                xlabel: Optional[str] = None,
-                ylabel: Optional[str] = None,
+                title: str | None = None,
+                xlabel: str | None = None,
+                ylabel: str | None = None,
                 **kwargs: Any) -> plt.Axes
 ```
 
@@ -114,13 +114,10 @@ add_subplot(fig, gs[0], ...)
 def add_colorpatch_legend(fig: plt.Figure | matplotlib.axes.Axes,
                           handles: list[tuple[
                               str,
-                              Union[
-                                  str,
-                                  tuple[float, float, float],
-                                  tuple[float, float, float, float],
-                              ],
+                              str | tuple[float, float, float]
+                              | tuple[float, float, float, float],
                           ]],
-                          ncols: Optional[int] = None,
+                          ncols: int | None = None,
                           location: str = "upper left",
                           **kwargs: Any) -> None
 ```

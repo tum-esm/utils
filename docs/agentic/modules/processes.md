@@ -46,7 +46,7 @@ will be used as the working directory for the process.
 
 ```python
 def terminate_process(script_path: str,
-                      termination_timeout: Optional[int] = None) -> list[int]
+                      termination_timeout: int | None = None) -> list[int]
 ```
 
 Terminate all processes that have the given script as their

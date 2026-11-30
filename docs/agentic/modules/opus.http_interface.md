@@ -235,7 +235,7 @@ Read the value of a parameter.
 
 ```python
 @staticmethod
-def write_parameter(parameter: str, value: str | int | float) -> None
+def write_parameter(parameter: str, value: str | float) -> None
 ```
 
 Update the value of a parameter.
@@ -286,7 +286,7 @@ Set the processing mode to `COMMAND_MODE`, `EXECUTE_MODE`, or `REQUEST_MODE`.
 
 ```python
 @staticmethod
-def command_line(command: str) -> Optional[str]
+def command_line(command: str) -> str | None
 ```
 
 Execute a command line command, i.e. `COMMAND_LINE <command>`.

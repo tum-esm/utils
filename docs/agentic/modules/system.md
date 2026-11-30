@@ -63,7 +63,7 @@ Checks the disk space of a given path.
 ##### `get_system_battery`
 
 ```python
-def get_system_battery() -> Optional[int]
+def get_system_battery() -> int | None
 ```
 
 Checks the system battery.

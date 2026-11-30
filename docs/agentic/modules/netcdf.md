@@ -59,13 +59,13 @@ Create a new dimension in the NetCDF file.
 def create_variable(name: str,
                     dimensions: tuple[nc.Dimension | str, ...],
                     units: str,
-                    long_name: Optional[str] = None,
-                    description: Optional[str] = None,
-                    fill_value: Optional[float | int] = None,
+                    long_name: str | None = None,
+                    description: str | None = None,
+                    fill_value: float | None = None,
                     chunk_dimensions: list[str] = [],
                     datatype: Literal["f4", "f8", "i4", "i8"] = "f4",
                     zlib: bool = True,
-                    compression: Optional[Literal[
+                    compression: Literal[
                         "zlib",
                         "szip",
                         "zstd",
@@ -75,8 +75,9 @@ def create_variable(name: str,
                         "blosc_lz4hc",
                         "blosc_zlib",
                         "blosc_zstd",
-                    ]] = None,
-                    compression_level: Optional[int] = 2) -> None
+                    ]
+                    | None = None,
+                    compression_level: int | None = 2) -> None
 ```
 
 Create a new variable in the NetCDF file.
@@ -97,7 +98,7 @@ is set. To disable compression, set `zlib` to `False` and leave
 
 ```python
 def import_dimension(dimension: nc.Dimension,
-                     new_name: Optional[str] = None) -> None
+                     new_name: str | None = None) -> None
 ```
 
 Import a dimension from another NetCDF file.
@@ -112,7 +113,7 @@ Import a dimension from another NetCDF file.
 
 ```python
 def import_variable(variable: "nc.Variable[Any]",
-                    new_name: Optional[str] = None,
+                    new_name: str | None = None,
                     zlib: bool = True,
                     compression_level: int = 2) -> None
 ```

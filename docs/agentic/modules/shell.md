@@ -23,9 +23,9 @@ Exception raised for errors in the command line.
 ```python
 def run_shell_command(
         command: str,
-        working_directory: Optional[str] = None,
-        executable: Optional[str] = "/bin/bash",
-        environment_variables: Optional[dict[str, str]] = None) -> str
+        working_directory: str | None = None,
+        executable: str | None = "/bin/bash",
+        environment_variables: dict[str, str] | None = None) -> str
 ```
 
 runs a shell command and raises a `CommandLineException`
@@ -59,8 +59,7 @@ when the hostname doesn't contain a dot.
 ##### `get_commit_sha`
 
 ```python
-def get_commit_sha(
-        variant: Literal["short", "long"] = "short") -> Optional[str]
+def get_commit_sha(variant: Literal["short", "long"] = "short") -> str | None
 ```
 
 Get the current commit sha of the repository. Returns

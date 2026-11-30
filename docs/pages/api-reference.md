@@ -32,7 +32,7 @@ Implements: `request_github_file`, `request_gitlab_file`
 ```python
 def request_github_file(repository: str,
                         filepath: str,
-                        access_token: Optional[str] = None,
+                        access_token: str | None = None,
                         branch_name: str = "main",
                         timeout: int = 10) -> str
 ```
@@ -60,8 +60,8 @@ Raises an HTTPError if the response status code is not 200.
 def download_github_release_asset(repository: str,
                                   asset_name: str,
                                   dst_dir: str,
-                                  final_name: Optional[str] = None,
-                                  access_token: Optional[str] = None,
+                                  final_name: str | None = None,
+                                  access_token: str | None = None,
                                   force: bool = False) -> None
 ```
 
@@ -84,7 +84,7 @@ Not supported on windows!
 ```python
 def request_gitlab_file(repository: str,
                         filepath: str,
-                        access_token: Optional[str] = None,
+                        access_token: str | None = None,
                         branch_name: str = "main",
                         hostname: str = "gitlab.com",
                         timeout: int = 10) -> str
@@ -165,7 +165,7 @@ A class to store, load and apply a column averaging kernel.
 ```python
 def __init__(szas: np.ndarray[Any, Any],
              pressures: np.ndarray[Any, Any],
-             aks: Optional[np.ndarray[Any, Any]] = None) -> None
+             aks: np.ndarray[Any, Any] | None = None) -> None
 ```
 
 Initialize the ColumnAveragingKernel.
@@ -699,7 +699,7 @@ Load the content of a JSON file.
 ##### `dump_json_file`
 
 ```python
-def dump_json_file(path: str, content: Any, indent: Optional[int] = 4) -> None
+def dump_json_file(path: str, content: Any, indent: int | None = 4) -> None
 ```
 
 Dump content to a JSON file.
@@ -822,10 +822,10 @@ blocks, and/or none of the forbidden content blocks.
 ```python
 def render_directory_tree(root: str,
                           ignore: list[str] = [],
-                          max_depth: Optional[int] = None,
-                          root_alias: Optional[str] = None,
-                          directory_prefix: Optional[str] = "📁 ",
-                          file_prefix: Optional[str] = "📄 ") -> Optional[str]
+                          max_depth: int | None = None,
+                          root_alias: str | None = None,
+                          directory_prefix: str | None = "📁 ",
+                          file_prefix: str | None = "📄 ") -> str | None
 ```
 
 Render a file tree as a string.
@@ -872,8 +872,8 @@ Render a file tree as a string.
 
 ```python
 def list_directory(path: str,
-                   regex: Optional[str] = None,
-                   ignore: Optional[list[str]] = None,
+                   regex: str | None = None,
+                   ignore: list[str] | None = None,
                    include_directories: bool = True,
                    include_files: bool = True,
                    include_links: bool = True) -> list[str]
@@ -987,13 +987,13 @@ Create a new dimension in the NetCDF file.
 def create_variable(name: str,
                     dimensions: tuple[nc.Dimension | str, ...],
                     units: str,
-                    long_name: Optional[str] = None,
-                    description: Optional[str] = None,
-                    fill_value: Optional[float | int] = None,
+                    long_name: str | None = None,
+                    description: str | None = None,
+                    fill_value: float | None = None,
                     chunk_dimensions: list[str] = [],
                     datatype: Literal["f4", "f8", "i4", "i8"] = "f4",
                     zlib: bool = True,
-                    compression: Optional[Literal[
+                    compression: Literal[
                         "zlib",
                         "szip",
                         "zstd",
@@ -1003,8 +1003,9 @@ def create_variable(name: str,
                         "blosc_lz4hc",
                         "blosc_zlib",
                         "blosc_zstd",
-                    ]] = None,
-                    compression_level: Optional[int] = 2) -> None
+                    ]
+                    | None = None,
+                    compression_level: int | None = 2) -> None
 ```
 
 Create a new variable in the NetCDF file.
@@ -1025,7 +1026,7 @@ is set. To disable compression, set `zlib` to `False` and leave
 
 ```python
 def import_dimension(dimension: nc.Dimension,
-                     new_name: Optional[str] = None) -> None
+                     new_name: str | None = None) -> None
 ```
 
 Import a dimension from another NetCDF file.
@@ -1040,7 +1041,7 @@ Import a dimension from another NetCDF file.
 
 ```python
 def import_variable(variable: "nc.Variable[Any]",
-                    new_name: Optional[str] = None,
+                    new_name: str | None = None,
                     zlib: bool = True,
                     compression_level: int = 2) -> None
 ```
@@ -1434,7 +1435,7 @@ Read the value of a parameter.
 
 ```python
 @staticmethod
-def write_parameter(parameter: str, value: str | int | float) -> None
+def write_parameter(parameter: str, value: str | float) -> None
 ```
 
 Update the value of a parameter.
@@ -1485,7 +1486,7 @@ Set the processing mode to `COMMAND_MODE`, `EXECUTE_MODE`, or `REQUEST_MODE`.
 
 ```python
 @staticmethod
-def command_line(command: str) -> Optional[str]
+def command_line(command: str) -> str | None
 ```
 
 Execute a command line command, i.e. `COMMAND_LINE <command>`.
@@ -1509,7 +1510,7 @@ uv add "tum_esm_utils[plotting]"
 ##### `apply_better_defaults`
 
 ```python
-def apply_better_defaults(font_family: Optional[str] = "Roboto",
+def apply_better_defaults(font_family: str | None = "Roboto",
                           load_system_fonts: bool = False) -> None
 ```
 
@@ -1528,7 +1529,7 @@ Apply better defaults to matplotlib plots.
 ```python
 @contextlib.contextmanager
 def create_figure(path: str,
-                  title: Optional[str] = None,
+                  title: str | None = None,
                   width: float = 10,
                   height: float = 10,
                   suptitle_y: float = 0.97,
@@ -1562,9 +1563,9 @@ with create_figure("path/to/figure.png", title="Title") as fig:
 def add_subplot(fig: plt.Figure,
                 position: tuple[int, int, int]
                 | matplotlib.gridspec.SubplotSpec,
-                title: Optional[str] = None,
-                xlabel: Optional[str] = None,
-                ylabel: Optional[str] = None,
+                title: str | None = None,
+                xlabel: str | None = None,
+                ylabel: str | None = None,
                 **kwargs: Any) -> plt.Axes
 ```
 
@@ -1606,13 +1607,10 @@ add_subplot(fig, gs[0], ...)
 def add_colorpatch_legend(fig: plt.Figure | matplotlib.axes.Axes,
                           handles: list[tuple[
                               str,
-                              Union[
-                                  str,
-                                  tuple[float, float, float],
-                                  tuple[float, float, float, float],
-                              ],
+                              str | tuple[float, float, float]
+                              | tuple[float, float, float, float],
                           ]],
-                          ncols: Optional[int] = None,
+                          ncols: int | None = None,
                           location: str = "upper left",
                           **kwargs: Any) -> None
 ```
@@ -1676,7 +1674,7 @@ will be used as the working directory for the process.
 
 ```python
 def terminate_process(script_path: str,
-                      termination_timeout: Optional[int] = None) -> list[int]
+                      termination_timeout: int | None = None) -> list[int]
 ```
 
 Terminate all processes that have the given script as their
@@ -1756,9 +1754,9 @@ Exception raised for errors in the command line.
 ```python
 def run_shell_command(
         command: str,
-        working_directory: Optional[str] = None,
-        executable: Optional[str] = "/bin/bash",
-        environment_variables: Optional[dict[str, str]] = None) -> str
+        working_directory: str | None = None,
+        executable: str | None = "/bin/bash",
+        environment_variables: dict[str, str] | None = None) -> str
 ```
 
 runs a shell command and raises a `CommandLineException`
@@ -1792,8 +1790,7 @@ when the hostname doesn't contain a dot.
 ##### `get_commit_sha`
 
 ```python
-def get_commit_sha(
-        variant: Literal["short", "long"] = "short") -> Optional[str]
+def get_commit_sha(variant: Literal["short", "long"] = "short") -> str | None
 ```
 
 Get the current commit sha of the repository. Returns
@@ -1878,7 +1875,7 @@ Initialize the SqliteFileLock.
 ##### `acquire`
 
 ```python
-def acquire(timeout: Optional[float] = None) -> None
+def acquire(timeout: float | None = None) -> None
 ```
 
 Acquire the lock.
@@ -1975,7 +1972,7 @@ Checks the disk space of a given path.
 ##### `get_system_battery`
 
 ```python
-def get_system_battery() -> Optional[int]
+def get_system_battery() -> int | None
 ```
 
 Checks the system battery.
@@ -2289,7 +2286,7 @@ Clear the alarm set by `set_alarm`.
 
 ```python
 def parse_timezone_string(timezone_string: str,
-                          dt: Optional[datetime.datetime] = None) -> float
+                          dt: datetime.datetime | None = None) -> float
 ```
 
 Parse a timezone string and return the offset in hours.
@@ -2357,7 +2354,7 @@ def datetime_span_intersection(
     dt_span_1: tuple[datetime.datetime,
                      datetime.datetime], dt_span_2: tuple[datetime.datetime,
                                                           datetime.datetime]
-) -> Optional[tuple[datetime.datetime, datetime.datetime]]
+) -> tuple[datetime.datetime, datetime.datetime] | None
 ```
 
 Check if two datetime spans overlap.
@@ -2381,7 +2378,7 @@ def date_span_intersection(
     d_span_1: tuple[datetime.date,
                     datetime.date], d_span_2: tuple[datetime.date,
                                                     datetime.date]
-) -> Optional[tuple[datetime.date, datetime.date]]
+) -> tuple[datetime.date, datetime.date] | None
 ```
 
 Check if two date spans overlap. This functions behaves
@@ -2428,7 +2425,7 @@ while True:
 ##### `__init__`
 
 ```python
-def __init__(log_info: Optional[Callable[[str], None]] = None,
+def __init__(log_info: Callable[[str], None] | None = None,
              buckets: list[int] = [60, 240, 900, 3600, 14400]) -> None
 ```
 
@@ -2443,7 +2440,7 @@ Create a new exponential backoff object.
 ##### `sleep`
 
 ```python
-def sleep(max_sleep_time: Optional[float] = None) -> float
+def sleep(max_sleep_time: float | None = None) -> float
 ```
 
 Wait and increase the wait time to the next bucket.

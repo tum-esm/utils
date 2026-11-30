@@ -57,7 +57,7 @@ Load the content of a JSON file.
 ##### `dump_json_file`
 
 ```python
-def dump_json_file(path: str, content: Any, indent: Optional[int] = 4) -> None
+def dump_json_file(path: str, content: Any, indent: int | None = 4) -> None
 ```
 
 Dump content to a JSON file.
@@ -180,10 +180,10 @@ blocks, and/or none of the forbidden content blocks.
 ```python
 def render_directory_tree(root: str,
                           ignore: list[str] = [],
-                          max_depth: Optional[int] = None,
-                          root_alias: Optional[str] = None,
-                          directory_prefix: Optional[str] = "📁 ",
-                          file_prefix: Optional[str] = "📄 ") -> Optional[str]
+                          max_depth: int | None = None,
+                          root_alias: str | None = None,
+                          directory_prefix: str | None = "📁 ",
+                          file_prefix: str | None = "📄 ") -> str | None
 ```
 
 Render a file tree as a string.
@@ -230,8 +230,8 @@ Render a file tree as a string.
 
 ```python
 def list_directory(path: str,
-                   regex: Optional[str] = None,
-                   ignore: Optional[list[str]] = None,
+                   regex: str | None = None,
+                   ignore: list[str] | None = None,
                    include_directories: bool = True,
                    include_files: bool = True,
                    include_links: bool = True) -> list[str]

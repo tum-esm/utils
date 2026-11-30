@@ -18,7 +18,7 @@ A class to store, load and apply a column averaging kernel.
 ```python
 def __init__(szas: np.ndarray[Any, Any],
              pressures: np.ndarray[Any, Any],
-             aks: Optional[np.ndarray[Any, Any]] = None) -> None
+             aks: np.ndarray[Any, Any] | None = None) -> None
 ```
 
 Initialize the ColumnAveragingKernel.

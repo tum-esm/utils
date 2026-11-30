@@ -51,7 +51,7 @@ Initialize the SqliteFileLock.
 ##### `acquire`
 
 ```python
-def acquire(timeout: Optional[float] = None) -> None
+def acquire(timeout: float | None = None) -> None
 ```
 
 Acquire the lock.
