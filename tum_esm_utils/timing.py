@@ -85,7 +85,9 @@ def ensure_section_duration(duration: float) -> Generator[None, None, None]:
 def set_alarm(timeout: int, label: str) -> None:
     """Set an alarm that will raise a `TimeoutError` after
     `timeout` seconds. The message will be formatted as
-    `{label} took too long (timed out after {timeout} seconds)`."""
+    `{label} took too long (timed out after {timeout} seconds)`.
+
+    Requires a POSIX system and must be called from the main thread."""
 
     if os.name != "posix":
         raise OSError("set_alarm is only supported on Unix systems")
@@ -98,7 +100,7 @@ def set_alarm(timeout: int, label: str) -> None:
 
 
 def clear_alarm() -> None:
-    """Clear the alarm set by `set_alarm`."""
+    """Clear the alarm set by `set_alarm`. Available on POSIX systems only."""
 
     if os.name != "posix":
         raise OSError("clear_alarm is only supported on Unix systems")

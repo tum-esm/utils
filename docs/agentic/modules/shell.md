@@ -82,7 +82,7 @@ Get the current commit sha of the repository. Returns
 def change_file_permissions(file_path: str, permission_string: str) -> None
 ```
 
-Change a file's system permissions.
+Change a file's Unix permissions. Available on POSIX systems only.
 
 Example permission_strings: `--x------`, `rwxr-xr-x`, `rw-r--r--`.
 

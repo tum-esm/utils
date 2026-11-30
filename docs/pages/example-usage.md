@@ -189,11 +189,11 @@ with open(rel_to_abs_path("somedir", "some_file.txt"), "r") as f:
 
 ## Set alarms to catch infinite loops
 
-The following code will raise a `TimeoutError` if the function `my_function`
-takes longer than 10 seconds to execute:
+On POSIX systems, the following code raises a `TimeoutError` if `my_function`
+takes longer than 10 seconds to execute.
 
 ```python
-from tum_esm_utils.context import set_alarm, clear_alarm
+from tum_esm_utils.timing import set_alarm, clear_alarm
 
 set_alarm(10, "some section name")
 my_function()

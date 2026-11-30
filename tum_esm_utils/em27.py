@@ -65,7 +65,7 @@ def detect_corrupt_opus_files(
     force_recompile: bool = False,
 ) -> dict[str, list[str]]:
     """Returns dict[filename, list[error_messages]] for all
-    corrupt opus files in the given directory.
+    corrupt opus files in the given directory. Available on POSIX systems only.
 
     It will compile the fortran code using a given compiler
     to perform this task. The fortran code is derived from
@@ -185,7 +185,7 @@ def detect_corrupt_ifgs(
     force_recompile: bool = False,
 ) -> dict[str, list[str]]:
     """Returns dict[filename, list[error_messages]] for all
-    corrupt opus files in the given directory.
+    corrupt opus files in the given directory. Available on POSIX systems only.
 
     It will compile the fortran code using a given compiler
     to perform this task. The fortran code is derived from

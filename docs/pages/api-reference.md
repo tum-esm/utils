@@ -534,7 +534,7 @@ def detect_corrupt_opus_files(
 ```
 
 Returns dict[filename, list[error_messages]] for all
-corrupt opus files in the given directory.
+corrupt opus files in the given directory. Available on POSIX systems only.
 
 It will compile the fortran code using a given compiler
 to perform this task. The fortran code is derived from
@@ -570,7 +570,7 @@ def detect_corrupt_ifgs(ifg_directory: str,
 ```
 
 Returns dict[filename, list[error_messages]] for all
-corrupt opus files in the given directory.
+corrupt opus files in the given directory. Available on POSIX systems only.
 
 It will compile the fortran code using a given compiler
 to perform this task. The fortran code is derived from
@@ -1813,7 +1813,7 @@ Get the current commit sha of the repository. Returns
 def change_file_permissions(file_path: str, permission_string: str) -> None
 ```
 
-Change a file's system permissions.
+Change a file's Unix permissions. Available on POSIX systems only.
 
 Example permission_strings: `--x------`, `rwxr-xr-x`, `rw-r--r--`.
 
@@ -2272,6 +2272,8 @@ Set an alarm that will raise a `TimeoutError` after
 `timeout` seconds. The message will be formatted as
 `{label} took too long (timed out after {timeout} seconds)`.
 
+Requires a POSIX system and must be called from the main thread.
+
 
 ##### `clear_alarm`
 
@@ -2279,7 +2281,7 @@ Set an alarm that will raise a `TimeoutError` after
 def clear_alarm() -> None
 ```
 
-Clear the alarm set by `set_alarm`.
+Clear the alarm set by `set_alarm`. Available on POSIX systems only.
 
 
 ##### `parse_timezone_string`

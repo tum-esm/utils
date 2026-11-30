@@ -7,6 +7,7 @@ Implements: `run_shell_command`, `CommandLineException`,
 
 import os
 import re
+import socket
 import subprocess
 from collections.abc import Callable
 from typing import Literal
@@ -73,8 +74,7 @@ def get_hostname() -> str:
     postfix (`somename.local`) if present. Only works reliably,
     when the hostname doesn't contain a dot."""
 
-    raw = run_shell_command("hostname")
-    return (raw.split(".")[0]) if ("." in raw) else raw
+    return socket.gethostname().split(".", 1)[0]
 
 
 def get_commit_sha(variant: Literal["short", "long"] = "short") -> str | None:
@@ -109,7 +109,7 @@ _permission_string_pattern = re.compile(r"^((r|-)(w|-)(x|-)){3}$")
 
 
 def change_file_permissions(file_path: str, permission_string: str) -> None:
-    """Change a file's system permissions.
+    """Change a file's Unix permissions. Available on POSIX systems only.
 
     Example permission_strings: `--x------`, `rwxr-xr-x`, `rw-r--r--`.
 
