@@ -27,6 +27,12 @@ jobs:
           cache: "pip"
       - name: Install dependencies
         run: pip install ".[dev,all]"
+      - name: Make GNU Fortran available as gfortran
+        run: |
+          gfortran_path=$(command -v gfortran-15)
+          mkdir -p "$RUNNER_TEMP/fortran-bin"
+          ln -s "$gfortran_path" "$RUNNER_TEMP/fortran-bin/gfortran"
+          echo "$RUNNER_TEMP/fortran-bin" >> "$GITHUB_PATH"
       - name: Run pytests
         env:
           GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
