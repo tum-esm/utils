@@ -1,7 +1,9 @@
 import os
 import tempfile
+from http import HTTPStatus
 
 import pytest
+from requests.exceptions import HTTPError
 
 import tum_esm_utils.code
 
@@ -25,21 +27,25 @@ def test_request_github_file() -> None:
     )
     assert len(c2.replace(" ", "")) > 0, "String c2 is empty"
 
-    c3 = tum_esm_utils.code.request_gitlab_file(
-        repository="gitlab-org/gitlab",
-        filepath="README.md",
-        branch_name="master",
-        hostname="gitlab.com",
-    )
-    assert len(c3.replace(" ", "")) > 0, "String c3 is empty"
 
-    c4 = tum_esm_utils.code.request_gitlab_file(
-        repository="gitlab-org/gitlab",
-        filepath="lib/gitlab.rb",
-        branch_name="master",
-        hostname="gitlab.com",
-    )
-    assert len(c4.replace(" ", "")) > 0, "String c4 is empty"
+@pytest.mark.order(3)
+@pytest.mark.quick
+def test_request_gitlab_file() -> None:
+    for filepath in ("README.md", "lib/gitlab.rb"):
+        try:
+            content = tum_esm_utils.code.request_gitlab_file(
+                repository="gitlab-org/gitlab",
+                filepath=filepath,
+                branch_name="master",
+                hostname="gitlab.com",
+            )
+        except HTTPError as error:
+            response = error.response
+            if response is not None and response.status_code == HTTPStatus.TOO_MANY_REQUESTS:
+                pytest.skip("GitLab rate limit reached (HTTP 429)")
+            raise
+
+        assert len(content.replace(" ", "")) > 0, f"GitLab file {filepath} is empty"
 
 
 @pytest.mark.order(3)
