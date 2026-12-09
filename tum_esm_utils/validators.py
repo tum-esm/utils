@@ -196,3 +196,22 @@ class StrictIPv4Adress(pydantic.RootModel[str]):
             ]
         ),
     )
+
+
+class StrictSimpleIPv4Adress(pydantic.RootModel[str]):
+    """A pydantic model that validates a simple IPv4 address (no port number, reduced validation)
+
+    Example usage:
+
+    ```python
+    class MyModel(pyndatic.BaseModel):
+        ip: StrictSimpleIPv4Adress
+
+    m = MyModel(ip='192.186.2.1')
+    ```
+    """
+
+    root: str = pydantic.Field(
+        ...,
+        pattern=r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$",
+    )
