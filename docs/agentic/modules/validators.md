@@ -115,3 +115,21 @@ m = MyModel(ip='192.186.2.1')
 m = MyModel(ip='192.186.2.1:22')
 ```
 
+
+### `StrictSimpleIPv4Adress` Objects
+
+```python
+class StrictSimpleIPv4Adress(pydantic.RootModel[str])
+```
+
+A pydantic model that validates a simple IPv4 address (no port number, reduced validation)
+
+Example usage:
+
+```python
+class MyModel(pyndatic.BaseModel):
+    ip: StrictSimpleIPv4Adress
+
+m = MyModel(ip='192.186.2.1')
+```
+

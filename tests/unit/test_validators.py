@@ -4,7 +4,13 @@ import pydantic
 import pytest
 
 import tum_esm_utils.files
-from tum_esm_utils.validators import StrictDirectoryPath, StrictFilePath, StrictIPv4Adress, Version
+from tum_esm_utils.validators import (
+    StrictDirectoryPath,
+    StrictFilePath,
+    StrictIPv4Adress,
+    StrictSimpleIPv4Adress,
+    Version,
+)
 
 
 @pytest.mark.order(3)
@@ -154,3 +160,23 @@ def test_ipv4_validator() -> None:
             raise AssertionError(
                 f"ValidationError not raised for invalid IPv4 address '{invalid_string}'"
             )
+
+
+@pytest.mark.order(3)
+@pytest.mark.quick
+def test_strict_simple_ipv4_validator() -> None:
+    for address in [
+        "192.168.1.1",
+        "001.02.3.999",
+    ]:
+        assert StrictSimpleIPv4Adress(address).root == address
+
+    for address in [
+        "192.168.1.1:22",
+        "192.168.1",
+        "192.168.1.1.2",
+        "192.168.1.1000",
+        "192.168.1.a",
+    ]:
+        with pytest.raises(pydantic.ValidationError):
+            StrictSimpleIPv4Adress(address)
