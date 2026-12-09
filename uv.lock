@@ -3260,7 +3260,7 @@ wheels = [
 
 [[package]]
 name = "tum-esm-utils"
-version = "2.13.0"
+version = "2.13.1"
 source = { editable = "." }
 dependencies = [
     { name = "filelock", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
