@@ -298,12 +298,12 @@ PROFFAST_MULTIPLIERS: dict[str, float] = {
     "XH2O": 1,
     "XCO2_STR": 1,
     "XCH4_S5P": 1000,
-    "H2O": 1 / (6.022 * 10e23),
-    "O2": 1 / (6.022 * 10e23),
-    "CO2": 1 / (6.022 * 10e23),
-    "CH4": 1 / (6.022 * 10e23),
-    "CO": 1 / (6.022 * 10e23),
-    "CH4_S5P": 1 / (6.022 * 10e23),
+    "H2O": 1 / 6.02214076e23,
+    "O2": 1 / 6.02214076e23,
+    "CO2": 1 / 6.02214076e23,
+    "CH4": 1 / 6.02214076e23,
+    "CO": 1 / 6.02214076e23,
+    "CH4_S5P": 1 / 6.02214076e23,
 }
 """Multiplication factors for the EM27 data retrieved using Proffast to bring the data in a common unit."""
 
